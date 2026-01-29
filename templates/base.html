@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestão Diocesana{% endblock %}</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header-main">
+        <div class="container-fluid">
+            <div class="row align-items-center py-3">
+                <div class="col-auto">
+                    <div class="logo-container">
+                        <i class="bi bi-bank2 text-primary fs-2"></i>
+                        <h4 class="mb-0 ms-2">Gestão Diocesana</h4>
+                    </div>
+                </div>
+                <div class="col text-end">
+                    <span class="badge bg-success">
+                        <i class="bi bi-database-check"></i>
+                        Banco de Dados Local (Offline)
+                    </span>
+                    <button class="btn btn-outline-primary btn-sm ms-2" disabled>
+                        <i class="bi bi-arrow-repeat"></i>
+                        Sincronizar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <aside class="col-md-2 sidebar">
+                <div class="sidebar-content">
+                    <h6 class="sidebar-title">Histórico de Lançamentos</h6>
+                    <ul class="nav flex-column">
+                        {% for m in meses_sidebar %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if m.value == mes %}active{% endif %}"
+                                href="{{ url_for('main.dashboard', mes=m.value) }}">
+                                <i class="bi bi-calendar3"></i>
+                                {{ m.label }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-md-10 main-content">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Container for Notifications -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

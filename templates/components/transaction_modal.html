@@ -1,0 +1,106 @@
+<!-- Modal Novo Lançamento Financeiro -->
+<div class="modal fade" id="modalNovoLancamento" tabindex="-1" aria-labelledby="modalNovoLancamentoLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div>
+                    <h4 class="modal-title" id="modalNovoLancamentoLabel">Novo Lançamento Financeiro</h4>
+                    <p class="text-muted mb-0 small">Insira os detalhes da movimentação para registro no livro caixa.
+                    </p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <form id="formNovoLancamento">
+                    <!-- Descrição -->
+                    <div class="mb-3">
+                        <label for="descricao" class="form-label">
+                            Descrição <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="descricao" name="descricao"
+                            placeholder="Ex: Ofertas da Missa de Domingo" required>
+                    </div>
+
+                    <div class="row">
+                        <!-- Tipo de Movimentação -->
+                        <div class="col-md-6 mb-3">
+                            <label for="tipo" class="form-label">
+                                Tipo de Movimentação <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="tipo" name="tipo" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="ARRECADACAO">Arrecadação</option>
+                                <option value="DOACAO">Doação</option>
+                                <option value="SAIDA">Saída (Despesa)</option>
+                            </select>
+                        </div>
+
+                        <!-- Valor -->
+                        <div class="col-md-6 mb-3">
+                            <label for="valor" class="form-label">
+                                Valor (R$) <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">R$</span>
+                                <input type="text" class="form-control" id="valor" name="valor" placeholder="0,00"
+                                    required>
+                            </div>
+                            <small class="text-muted">O valor deve ser maior que zero.</small>
+                        </div>
+                    </div>
+
+                    <!-- Categoria (apenas para SAIDA) -->
+                    <div class="mb-3" id="categoriaContainer" style="display: none;">
+                        <label for="categoria" class="form-label">
+                            Categoria <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select" id="categoria" name="categoria">
+                            <option value="">Selecione a categoria</option>
+                            <option value="Infraestrutura">Infraestrutura</option>
+                            <option value="Utilidades">Utilidades</option>
+                            <option value="Administrativo">Administrativo</option>
+                            <option value="Comunicação">Comunicação</option>
+                            <option value="Pastoral">Pastoral</option>
+                            <option value="Liturgia">Liturgia</option>
+                            <option value="Assistência Social">Assistência Social</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <!-- Data do Lançamento -->
+                        <div class="col-md-6 mb-3">
+                            <label for="dataLancamento" class="form-label">
+                                Data do Lançamento <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="dataLancamento" name="dataLancamento" required>
+                        </div>
+
+                        <!-- Mês de Competência -->
+                        <div class="col-md-6 mb-3">
+                            <label for="mesCompetencia" class="form-label">
+                                Mês de Competência <span class="text-danger">*</span>
+                            </label>
+                            <input type="month" class="form-control" id="mesCompetencia" name="mesCompetencia" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-primary" id="btnSalvarLancamento">
+                    <i class="bi bi-save"></i>
+                    Salvar Lançamento
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório Diocesano - {{ mes }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            color: #2c3e50;
+            line-height: 1.4;
+            background-color: #ffffff;
+        }
+
+        .header-table {
+            width: 100%;
+            border-bottom: 2pt solid #1a3b5d;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        .diocesan-title {
+            color: #1a3b5d;
+            font-size: 26pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: -1pt;
+        }
+
+        .report-subtitle {
+            color: #c5a059;
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 5px 0;
+        }
+
+        .meta-info {
+            font-size: 9pt;
+            color: #7f8c8d;
+            text-align: right;
+        }
+
+        /* Summary Cards Table */
+        .summary-table {
+            width: 100%;
+            margin-bottom: 30px;
+            border-spacing: 10px;
+        }
+
+        .card {
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border: 1pt solid #e9ecef;
+            text-align: center;
+        }
+
+        .card-label {
+            font-size: 8pt;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .card-value {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #1a3b5d;
+        }
+
+        .card-value.income {
+            color: #27ae60;
+        }
+
+        .card-value.expense {
+            color: #e74c3c;
+        }
+
+        .card-value.final {
+            color: #1a3b5d;
+            border-top: 1pt solid #d4af37;
+            padding-top: 2px;
+        }
+
+        .section-header {
+            background-color: #1a3b5d;
+            color: #ffffff;
+            padding: 8px 15px;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-left: 5pt solid #c5a059;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .data-table th {
+            background-color: #f4f6f9;
+            color: #34495e;
+            font-weight: bold;
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 2pt solid #dee2e6;
+            font-size: 10pt;
+        }
+
+        .data-table td {
+            padding: 8px 10px;
+            border-bottom: 0.5pt solid #eee;
+            font-size: 9pt;
+        }
+
+        .data-table tr.even {
+            background-color: #fafbfc;
+        }
+
+        .total-row {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .total-row td {
+            border-top: 1.5pt solid #1a3b5d;
+            padding-top: 10px;
+            font-size: 10pt;
+        }
+
+        .category-badge {
+            font-size: 7pt;
+            padding: 2px 5px;
+            background-color: #ecf0f1;
+            border-radius: 3px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 15px;
+            border-top: 0.5pt solid #bdc3c7;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 8pt;
+            color: #95a5a6;
+            margin-bottom: 3px;
+        }
+
+        .legal-stamp {
+            font-size: 7pt;
+            color: #bdc3c7;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <table class="header-table">
+        <tr>
+            <td width="70%">
+                <h1 class="diocesan-title">Gestão Diocesana</h1>
+                <p class="report-subtitle">Relatório Consolidado de Transações</p>
+                <p style="font-size: 12pt; color: #34495e;">Competência: <strong>{{ mes }}</strong></p>
+            </td>
+            <td width="30%" class="meta-info">
+                <p>Emitido em: {{ now.strftime('%d/%m/%Y') }}</p>
+                <p>Hora: {{ now.strftime('%H:%M') }}</p>
+                <p>Documento Interno: #{{ now.strftime('%Y%m%d%H%M') }}</p>
+            </td>
+        </tr>
+    </table>
+
+    <table class="summary-table">
+        <tr>
+            <td width="25%">
+                <div class="card">
+                    <div class="card-label">Saldo Inicial</div>
+                    <div class="card-value">{{ resumo.saldo_inicial }}</div>
+                </div>
+            </td>
+            <td width="25%">
+                <div class="card">
+                    <div class="card-label">Total Entradas</div>
+                    <div class="card-value income">{{ resumo.total_entradas }}</div>
+                </div>
+            </td>
+            <td width="25%">
+                <div class="card">
+                    <div class="card-label">Total Saídas</div>
+                    <div class="card-value expense">{{ resumo.total_saidas }}</div>
+                </div>
+            </td>
+            <td width="25%">
+                <div class="card" style="border: 1.5pt solid #c5a059;">
+                    <div class="card-label" style="color: #c5a059;">Saldo Final</div>
+                    <div class="card-value final">{{ resumo.saldo_final }}</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="section-header">DETALHAMENTO DE ENTRADAS</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th width="15%">Data</th>
+                <th width="45%">Descrição</th>
+                <th width="20%">Tipo</th>
+                <th width="20%" style="text-align: right;">Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in entradas %}
+            <tr class="{{ loop.cycle('', 'even') }}">
+                <td>{{ t.data_lancamento.strftime('%d/%m/%Y') }}</td>
+                <td>{{ t.descricao }}</td>
+                <td><span class="category-badge">{{ t.tipo }}</span></td>
+                <td style="text-align: right; font-weight: bold; color: #27ae60;">R$ {{ "%.2f"|format(t.valor_reais) }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #95a5a6; padding: 20px;">Nenhum registro de entrada
+                    neste período.</td>
+            </tr>
+            {% endfor %}
+            {% if entradas %}
+            <tr class="total-row">
+                <td colspan="3" style="text-align: right;">TOTAL DAS ENTRADAS</td>
+                <td style="text-align: right; color: #27ae60;">{{ resumo.total_entradas }}</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <div class="section-header">DETALHAMENTO DE SAÍDAS</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th width="15%">Data</th>
+                <th width="45%">Descrição</th>
+                <th width="20%">Categoria</th>
+                <th width="20%" style="text-align: right;">Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in saidas %}
+            <tr class="{{ loop.cycle('', 'even') }}">
+                <td>{{ t.data_lancamento.strftime('%d/%m/%Y') }}</td>
+                <td>{{ t.descricao }}</td>
+                <td><span class="category-badge">{{ t.categoria }}</span></td>
+                <td style="text-align: right; font-weight: bold; color: #c0392b;">R$ {{ "%.2f"|format(t.valor_reais) }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #95a5a6; padding: 20px;">Nenhum registro de saída
+                    neste período.</td>
+            </tr>
+            {% endfor %}
+            {% if saidas %}
+            <tr class="total-row">
+                <td colspan="3" style="text-align: right;">TOTAL DAS SAÍDAS</td>
+                <td style="text-align: right; color: #c0392b;">{{ resumo.total_saidas }}</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p class="footer-text"><strong>SECRETARIA FINANCEIRA DIOCESANA</strong></p>
+        <p class="footer-text">Emitido pelo sistema de controle interno para fins de apuração mensal.</p>
+        <p class="legal-stamp">Este documento é propriedade da Diocese e contém informações de uso restrito.</p>
+    </div>
+</body>
+
+</html>

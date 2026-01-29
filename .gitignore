@@ -1,0 +1,24 @@
+# Gestão Diocesana
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.env
+.venv
+gestao_diocesana.db
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+migrations/versions/*.pyc

@@ -1,0 +1,383 @@
+/* ===================================
+   Gestão Diocesana - Custom Styles
+   =================================== */
+
+/* Variables */
+:root {
+    --primary-color: #1E90FF;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --secondary-color: #6c757d;
+    --light-bg: #f8f9fa;
+    --border-color: #dee2e6;
+    --sidebar-bg: #f0f4f8;
+    --hover-bg: #e9ecef;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* Header */
+.header-main {
+    background: white;
+    border-bottom: 2px solid var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container h4 {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    min-height: calc(100vh - 80px);
+    padding: 20px 0;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-content {
+    padding: 0 15px;
+}
+
+.sidebar-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+    padding: 0 10px;
+}
+
+.sidebar .nav-link {
+    color: #555;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--hover-bg);
+    color: var(--primary-color);
+    transform: translateX(3px);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(30, 144, 255, 0.3);
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+/* Main Content */
+.main-content {
+    padding: 30px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.competencia-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+/* Summary Cards */
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    gap: 15px;
+    border-left: 4px solid #ddd;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.summary-card.card-primary {
+    border-left-color: var(--primary-color);
+    background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+}
+
+.summary-card.card-success {
+    border-left-color: var(--success-color);
+    background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+}
+
+.summary-card.card-danger {
+    border-left-color: var(--danger-color);
+    background: linear-gradient(135deg, #ffffff 0%, #ffebee 100%);
+}
+
+.summary-card .card-icon {
+    font-size: 2.5rem;
+    opacity: 0.7;
+}
+
+.summary-card .card-content {
+    flex: 1;
+}
+
+.summary-card .card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.summary-card .card-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* Transactions Cards */
+.transactions-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.transactions-card .card-header {
+    padding: 15px 20px;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+.transactions-card .card-header h5 {
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transactions-card .table {
+    font-size: 0.9rem;
+}
+
+.transactions-card .table thead {
+    background-color: var(--light-bg);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.transactions-card .table thead th {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #666;
+    padding: 12px 15px;
+    border: none;
+}
+
+.transactions-card .table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+.transactions-card .table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.transactions-card .table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1565c0;
+    border-color: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 144, 255, 0.3);
+}
+
+/* Modal Customization */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1565c0 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 20px 24px;
+    border-bottom: none;
+}
+
+.modal-header .modal-title {
+    font-weight: 600;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    background-color: var(--light-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Form Styles */
+.form-label {
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 10px 12px;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(30, 144, 255, 0.15);
+}
+
+/* Input Group */
+.input-group-text {
+    border-radius: 8px 0 0 8px;
+    background-color: var(--light-bg);
+    border-color: #ced4da;
+}
+
+/* Badges */
+.badge {
+    padding: 6px 10px;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+/* Toast Notifications */
+.toast {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Search Bar */
+.input-group-lg .form-control {
+    border-radius: 8px;
+}
+
+.input-group-lg .input-group-text {
+    background-color: white;
+    border-right: none;
+}
+
+.input-group-lg .form-control {
+    border-left: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 15px;
+    }
+    
+    .summary-card {
+        margin-bottom: 15px;
+    }
+    
+    .competencia-title {
+        font-size: 1.4rem;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Utility Classes */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-success {
+    color: var(--success-color) !important;
+}
+
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+}

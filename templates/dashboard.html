@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ mes_display }} - Gestão Diocesana{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="page-title">Dashboard de Controle Mensal</h2>
+            <h3 class="competencia-title">Competência: {{ mes_display }}</h3>
+            <p class="text-muted mb-0">Resumo consolidado das movimentações financeiras do mês.</p>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#modalNovoLancamento">
+                <i class="bi bi-plus-circle"></i>
+                Novo Lançamento
+            </button>
+            <a href="{{ url_for('main.export_pdf', mes=mes) }}" class="btn btn-outline-dark btn-lg ms-2">
+                <i class="bi bi-file-earmark-pdf"></i>
+                Exportar Relatório PDF
+            </a>
+            <button class="btn btn-outline-danger btn-lg ms-2" onclick="deleteMonthHistory('{{ mes }}')">
+                <i class="bi bi-trash3"></i>
+                Excluir Histórico do Mês
+            </button>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form method="GET" action="{{ url_for('main.dashboard', mes=mes) }}">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control" name="search" placeholder="Buscar lançamento..."
+                        value="{{ search_term or '' }}">
+                    {% if search_term %}
+                    <a href="{{ url_for('main.dashboard', mes=mes) }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i>
+                        Limpar
+                    </a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+        <div class="col-md-6 text-end">
+            <span class="badge bg-success fs-6">
+                <i class="bi bi-check-circle"></i>
+                Base de Dados Local Ativa
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <!-- Saldo Inicial -->
+    <div class="col-md-3">
+        <div class="summary-card">
+            <div class="card-icon text-secondary">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="card-content">
+                <h6 class="card-label">SALDO INICIAL</h6>
+                <div class="card-value">{{ resumo.saldo_inicial }}</div>
+                <small class="text-muted">Saldo anterior</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Entradas -->
+    <div class="col-md-3">
+        <div class="summary-card card-success">
+            <div class="card-icon text-success">
+                <i class="bi bi-arrow-up-circle"></i>
+            </div>
+            <div class="card-content">
+                <h6 class="card-label">TOTAL ENTRADAS</h6>
+                <div class="card-value text-success">{{ resumo.total_entradas }}</div>
+                {% if resumo.variacao_entradas %}
+                <small class="{% if resumo.variacao_entradas > 0 %}text-success{% else %}text-danger{% endif %}">
+                    <i class="bi bi-{% if resumo.variacao_entradas > 0 %}arrow-up{% else %}arrow-down{% endif %}"></i>
+                    {{ "%.1f"|format(resumo.variacao_entradas|abs) }}% em relação a {{ mes_anterior }}
+                </small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Saídas -->
+    <div class="col-md-3">
+        <div class="summary-card card-danger">
+            <div class="card-icon text-danger">
+                <i class="bi bi-arrow-down-circle"></i>
+            </div>
+            <div class="card-content">
+                <h6 class="card-label">TOTAL SAÍDAS</h6>
+                <div class="card-value text-danger">{{ resumo.total_saidas }}</div>
+                {% if resumo.variacao_saidas %}
+                <small class="{% if resumo.variacao_saidas < 0 %}text-success{% else %}text-danger{% endif %}">
+                    <i class="bi bi-{% if resumo.variacao_saidas > 0 %}arrow-up{% else %}arrow-down{% endif %}"></i>
+                    {{ "%.1f"|format(resumo.variacao_saidas|abs) }}% em relação a {{ mes_anterior }}
+                </small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Saldo Final -->
+    <div class="col-md-3">
+        <div class="summary-card card-primary">
+            <div class="card-icon text-primary">
+                <i class="bi bi-cash-stack"></i>
+            </div>
+            <div class="card-content">
+                <h6 class="card-label">SALDO FINAL</h6>
+                <div class="card-value text-primary fw-bold">{{ resumo.saldo_final }}</div>
+                <small class="text-muted">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Disponível em caixa
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Transactions Tables -->
+<div class="row">
+    <!-- Entradas (Receitas) -->
+    <div class="col-md-6 mb-4">
+        <div class="card transactions-card">
+            <div class="card-header bg-success text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-plus-circle"></i>
+                        Entradas (Receitas)
+                    </h5>
+                    <a href="#" class="text-white text-decoration-none">
+                        Ver todas
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th width="12%">Data</th>
+                                <th width="38%">Descrição</th>
+                                <th width="18%">Tipo</th>
+                                <th width="20%" class="text-end">Valor</th>
+                                <th width="12%" class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if entradas %}
+                            {% for t in entradas %}
+                            <tr>
+                                <td>{{ t.data_lancamento.strftime('%d/%m/%Y') }}</td>
+                                <td>{{ t.descricao }}</td>
+                                <td>
+                                    <span
+                                        class="badge bg-{% if t.tipo == 'ARRECADACAO' %}success{% else %}info{% endif %}">
+                                        {{ t.tipo }}
+                                    </span>
+                                </td>
+                                <td class="text-end text-success fw-bold">
+                                    R$ {{ "%.2f"|format(t.valor_reais) }}
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-danger"
+                                        onclick="deleteTransaction({{ t.id }})" title="Excluir lançamento">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    Nenhum registro adicional
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saídas (Despesas) -->
+    <div class="col-md-6 mb-4">
+        <div class="card transactions-card">
+            <div class="card-header bg-danger text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-dash-circle"></i>
+                        Saídas (Despesas)
+                    </h5>
+                    <a href="#" class="text-white text-decoration-none">
+                        Ver todas
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th width="12%">Data</th>
+                                <th width="30%">Descrição</th>
+                                <th width="22%">Categoria</th>
+                                <th width="20%" class="text-end">Valor</th>
+                                <th width="12%" class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if saidas %}
+                            {% for t in saidas %}
+                            <tr>
+                                <td>{{ t.data_lancamento.strftime('%d/%m/%Y') }}</td>
+                                <td>{{ t.descricao }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ t.categoria }}</span>
+                                </td>
+                                <td class="text-end text-danger fw-bold">
+                                    R$ {{ "%.2f"|format(t.valor_reais) }}
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-danger"
+                                        onclick="deleteTransaction({{ t.id }})" title="Excluir lançamento">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    Nenhum registro adicional
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Modals -->
+{% include 'components/transaction_modal.html' %}
+{% include 'components/delete_confirmation_modals.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/date-pickers.js') }}"></script>
+<script>
+    // Passa o mês atual para o JavaScript
+    window.currentMes = "{{ mes }}";
+</script>
+{% endblock %}
